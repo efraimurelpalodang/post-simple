@@ -1,16 +1,19 @@
-import ComentCard from "./components/card/ComentCard";
+import PostCard from "./components/card/card/PostCard";
 
 export default async function Home() {
-  const respons = await fetch("https://jsonplaceholder.typicode.com/posts");
-  const coments = await respons.json()
+const respons = await fetch("https://jsonplaceholder.typicode.com/posts", {
+  cache: 'no-store' // agar saat production tetap realtime datanya
+});
+  const posts: PostProps[] = await respons.json()
 
   return (
     <>
+      <p>{new Date().toLocaleTimeString()}</p>
       <h1 className="bg-fuchsia-400">Hallo World!</h1>
       <div className="flex flex-wrap gap-y-8 justify-between mt-10">
-        {coments.map(
-          (coment: any, i: number) => (
-          <ComentCard key={i} coment={coment}/>
+        {posts.map(
+          (post: PostProps) => (
+          <PostCard key={post.id} post={post}/>
         ))}
       </div>
     </>

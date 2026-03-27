@@ -2,7 +2,8 @@ import PostCard from "./components/card/card/PostCard";
 
 export default async function Home() {
 const respons = await fetch("https://jsonplaceholder.typicode.com/posts", {
-  cache: 'no-store' // agar saat production tetap realtime datanya
+  cache: 'no-store', // agar saat production tetap realtime datanya
+  // next: 
 });
   const posts: PostProps[] = await respons.json()
 
